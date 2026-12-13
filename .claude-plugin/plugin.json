@@ -1,0 +1,10 @@
+{
+  "name": "adventure-reel",
+  "description": "Edit Insta360 360° footage of an adventure (paramotor flight, bike ride, hike) into a short reel: stitch with the local Insta360 MediaSDK, find the best moments, plan reframed shots, add a HyperFrames opening title and music, check it, and export for Reels/Shorts/TikTok/YouTube. The Insta360 SDK is not included: ar_setup.sh installs it from your own SDK download.",
+  "author": {
+    "name": "Nayot Kurukitkoson"
+  },
+  "version": "1.0.1",
+  "license": "MIT",
+  "repository": "https://github.com/nayot/adventure-reel"
+}

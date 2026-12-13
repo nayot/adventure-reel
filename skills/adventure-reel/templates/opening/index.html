@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-resolution="{{RES}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; background: transparent; }
+    </style>
+  </head>
+  <body>
+    <!-- adventure-reel opening title overlay (transparent; composited over the first shot by ar_render.py). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.4" data-fps="24"
+         data-width="{{W}}" data-height="{{H}}">
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html"
+           data-start="0" data-duration="4.4" data-track-index="1" data-track-kind="graphics"
+           data-width="{{W}}" data-height="{{H}}"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

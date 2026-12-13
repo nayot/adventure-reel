@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nayot-media",
+  "description": "Claude Code plugins for editing 360° adventure footage",
+  "owner": { "name": "Nayot Kurukitkoson" },
+  "plugins": [
+    {
+      "name": "adventure-reel",
+      "description": "Insta360 360° footage to a short reel (stitch, plan, title, music, QA, export).",
+      "source": "./"
+    }
+  ]
+}

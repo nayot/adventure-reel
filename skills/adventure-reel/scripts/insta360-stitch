@@ -1,0 +1,17 @@
+#!/bin/bash
+# Launcher for the Insta360 MediaSDK stitcher (MediaSDKTest), installed by ar_setup.sh.
+# The SDK itself is not part of this plugin: each machine installs it from its own Insta360 SDK download.
+#   SDK home: $INSTA360_SDK_HOME (default ~/opt/insta360-sdk), holding root/opt/MediaSDK-*/bin/MediaSDKTest,
+#   compat/ (library links for non-Ubuntu distros) and launcher.env (written by ar_setup.sh).
+# launcher.env may set PRELOAD (libraries to LD_PRELOAD) and CPU_ONLY=1 (no NVIDIA GPU: adds the CPU flags).
+set -u
+H="${INSTA360_SDK_HOME:-$HOME/opt/insta360-sdk}"
+BIN=$(ls -d "$H"/root/opt/MediaSDK-*/bin/MediaSDKTest 2>/dev/null | sort -V | tail -1)
+[ -x "$BIN" ] || { echo "insta360-stitch: no MediaSDK in $H. Run ar_setup.sh --install <SDK zip>." >&2; exit 127; }
+PRELOAD=""; CPU_ONLY=0
+[ -f "$H/launcher.env" ] && . "$H/launcher.env"
+[ -d "$H/compat" ] && export LD_LIBRARY_PATH="$H/compat${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+[ -n "$PRELOAD" ] && export LD_PRELOAD="$PRELOAD${LD_PRELOAD:+:$LD_PRELOAD}"
+CPU=()
+[ "$CPU_ONLY" = 1 ] && CPU=(-disable_cuda -enable_soft_encode -enable_soft_decode -image_processing_accel cpu)
+exec "$BIN" "${CPU[@]}" "$@"

@@ -1,0 +1,24 @@
+{
+  "activity": "biking",
+  "status": "DRAFT, untested: tune on the first bike footage (stage 2)",
+  "camera": "helmet, handlebar or selfie stick",
+  "subject": {
+    "kind": "colour",
+    "label": "rider (set colour from first contact sheet)",
+    "rows": [0.30, 0.90],
+    "r_min": 0.28, "r_over_g": 1.5, "r_over_b": 1.3, "sat_min": 0.45,
+    "min_weight": 15
+  },
+  "framing": {
+    "subject": {"ref": "subject", "yaw": 0, "pitch": 5, "fov": 120},
+    "scenery": {"ref": "abs", "pitch": -10, "fov": 100},
+    "notes": "Stage 2 adds ref 'ahead' (direction of travel from optical flow). Until then use 'abs' yaw read off the probe strip."
+  },
+  "scoring": {"motion": 0.35, "scene": 0.25, "look": 0.20, "subject": 0.20},
+  "pace": {"shot_min_s": 2, "shot_max_s": 4, "open_close_s": [5, 8], "cut": "cuts on the beat, chronological unless the brief says otherwise"},
+  "story": "Start -> climbs/descents -> best scenery -> fastest section -> finish.",
+  "music": {"mood": "energetic, driving", "start": "0 s or first movement", "camera_audio": "duck under music (wind noise)"},
+  "title": {"style": "same as paramotor", "accent": "#ffc46b"},
+  "length_s": [30, 90],
+  "platforms": ["reels", "shorts", "tiktok"]
+}
